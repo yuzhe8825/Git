@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#f7f4ed" />
+  <title>圣诞来信 · Christmas Postcard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Ma+Shan+Zheng&family=Noto+Sans+SC:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="snowfall" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="圣诞来信首页"><span class="brand-mark">✳</span><span>little <b>winter</b></span></a>
+    <div class="top-note"><span class="sparkle">✦</span> 一张寄往冬天的明信片 <span class="sparkle">✦</span></div>
+    <div class="top-season">VOL. 12 <span>·</span> 2026</div>
+  </header>
+
+  <main>
+    <section class="intro">
+      <div class="eyebrow"><span class="eyebrow-line"></span> THE LITTLE CHRISTMAS TRIP <span class="eyebrow-line"></span></div>
+      <h1>今年圣诞，<em>去远方</em>见个面。</h1>
+      <p>捏一个特别的你，挑一座想念的城市，收下一张冬日合照。</p>
+    </section>
+
+    <nav class="steps" aria-label="创作进度">
+      <button class="step active" data-step="1"><span class="step-number">01</span><span>捏出你的样子</span></button>
+      <span class="step-connector"></span>
+      <button class="step" data-step="2"><span class="step-number">02</span><span>挑一座城市</span></button>
+      <span class="step-connector"></span>
+      <button class="step" data-step="3"><span class="step-number">03</span><span>收下圣诞合照</span></button>
+    </nav>
+
+    <section class="page active" id="page-1">
+      <div class="creator-layout">
+        <aside class="preview-column">
+          <div class="preview-label"><span>YOUR LITTLE PERSON</span><span class="live-dot"></span></div>
+          <div class="avatar-stage" id="avatarStage">
+            <div class="avatar-halo"></div><div class="avatar-spark a1">✦</div><div class="avatar-spark a2">✧</div>
+            <div id="avatar" class="avatar" aria-label="小人预览"></div>
+            <div class="stage-floor"></div>
+          </div>
+          <div class="name-field"><label for="personName">给 TA 一个名字</label><div class="name-input-wrap"><input id="personName" maxlength="12" placeholder="比如：小满" value="小满"/><span>✎</span></div></div>
+          <div class="preview-caption">每一种样子，都值得被好好记住。</div>
+        </aside>
+
+        <div class="editor">
+          <div class="editor-heading"><div><div class="section-kicker">CHARACTER STUDIO <span>✦</span></div><h2>先认识一下 TA</h2></div><button class="randomize" id="randomize">⤨ <span>随机灵感</span></button></div>
+          <div class="control-group"><div class="control-title"><span>肤色</span><span class="control-subtitle">SKIN TONE</span></div><div class="swatches" id="skinOptions"></div></div>
+          <div class="control-group"><div class="control-title"><span>发型</span><span class="control-subtitle">HAIR STYLE</span></div><div class="choice-row" id="hairOptions"></div></div>
+          <div class="control-group"><div class="control-title"><span>头发颜色</span><span class="control-subtitle">HAIR COLOR</span></div><div class="swatches" id="hairColorOptions"></div></div>
+          <div class="control-grid">
+            <div class="control-group"><div class="control-title"><span>眉毛</span><span class="control-subtitle">BROWS</span></div><div class="choice-row compact" id="browOptions"></div></div>
+            <div class="control-group"><div class="control-title"><span>眼睛</span><span class="control-subtitle">EYES</span></div><div class="choice-row compact" id="eyeOptions"></div><div class="size-control"><span>眼睛大小</span><input type="range" min="85" max="125" value="100" id="eyeSize"><span class="range-value" id="eyeSizeValue">100%</span></div></div>
+          </div>
+          <div class="control-grid three">
+            <div class="control-group"><div class="control-title"><span>鼻子</span><span class="control-subtitle">NOSE</span></div><div class="choice-row compact" id="noseOptions"></div></div>
+            <div class="control-group"><div class="control-title"><span>嘴巴</span><span class="control-subtitle">MOUTH</span></div><div class="choice-row compact" id="mouthOptions"></div></div>
+            <div class="control-group"><div class="control-title"><span>脸型</span><span class="control-subtitle">FACE</span></div><div class="choice-row compact" id="faceOptions"></div></div>
+          </div>
+          <div class="control-group outfit-group"><div class="control-title"><span>今天穿什么</span><span class="control-subtitle">OUTFIT · EVERYONE'S INVITED</span></div><div class="outfit-tabs"><button class="outfit-tab active" data-outfit="cozy">软软针织</button><button class="outfit-tab" data-outfit="dress">冬日裙装</button><button class="outfit-tab" data-outfit="jacket">复古夹克</button><button class="outfit-tab" data-outfit="hoodie">暖暖卫衣</button></div><div class="swatches outfit-colors" id="outfitColors"></div></div>
+          <div class="editor-footer"><span>✦ <span id="lookLabel">小满</span> 的造型已准备好</span><button class="primary-button" id="toCities">去挑一座城市 <span>→</span></button></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="page-2">
+      <div class="city-heading"><div class="section-kicker">CHOOSE YOUR DESTINATION <span>✦</span></div><h2>圣诞这天，想去哪里？</h2><p>八座城市，八种过冬的方式。选一个心里亮着灯的地方。</p></div>
+      <div class="city-grid" id="cityGrid"></div>
+      <div class="city-footer"><button class="text-button" id="backToAvatar">← 回去改改造型</button><button class="primary-button" id="toPhoto" disabled>就去这里 <span>→</span></button></div>
+    </section>
+
+    <section class="page" id="page-3">
+      <div class="postcard-wrap"><div class="postcard" id="postcard">
+        <div class="postcard-stamp">✳<small>WINTER<br>POST</small></div>
+        <div class="postcard-topline"><span id="postcardCity">TOKYO, JAPAN</span><span>DECEMBER 25, 2026</span></div>
+        <div class="scene" id="scene"><div class="scene-sky"></div><div class="scene-stars"></div><div class="scene-moon">☾</div><div class="city-skyline" id="citySkyline"></div><div class="tree-wrap" id="treeWrap"></div><div class="scene-ground"></div><div class="scene-snow"></div><div class="city-prop" id="cityProp"></div><div class="scene-avatar" id="sceneAvatar"></div><div class="scene-caption"><span id="sceneTagline"></span><span class="caption-spark">✦</span></div></div>
+        <div class="greeting"><div class="greeting-small">A LITTLE NOTE FROM FAR AWAY</div><div class="greeting-script" id="greeting">小满，圣诞快乐！</div><div class="greeting-bottom"><span>愿你被温柔与惊喜包围</span><span>WITH LOVE, FROM WINTER <b>♡</b></span></div></div>
+        <div class="postcard-footer"><span>❄ 一封来自冬日的信</span><span>MADE WITH A LITTLE MAGIC · 2026</span></div>
+      </div><div class="postcard-actions"><button class="text-button" id="backToCities">← 换一座城市</button><button class="primary-button" id="replay">再看一次 <span>↻</span></button><button class="save-button" id="saveCard">下载明信片 <span>↓</span></button></div></div>
+    </section>
+  </main>
+  <footer class="site-footer"><span>✳ LITTLE WINTER POST OFFICE</span><span>把喜欢的冬天，寄给想念的人。</span><span>MADE FOR THE MOST WONDERFUL YOU</span></footer>
+  <script src="app.js"></script>
+</body>
+</html>
